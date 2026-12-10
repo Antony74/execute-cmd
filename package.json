@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
-        "start": "tsc src/index.ts"
+        "start": "tsc"
     },
     "keywords": [],
     "author": "Antony74",

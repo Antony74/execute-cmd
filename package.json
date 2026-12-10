@@ -5,8 +5,8 @@
     "type": "commonjs",
     "scripts": {
         "build": "rimraf dist && tsc",
-        "coverage": "vitest --dir test --coverage",
-        "test": "vitest --dir test"
+        "coverage": "vitest --coverage",
+        "test": "vitest"
     },
     "keywords": [],
     "author": "Antony74",

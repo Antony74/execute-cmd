@@ -3,7 +3,9 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
-        "start": "tsc"
+        "coverage": "vitest --coverage",
+        "start": "tsc",
+        "test": "vitest"
     },
     "keywords": [],
     "author": "Antony74",
@@ -11,7 +13,9 @@
     "description": "",
     "devDependencies": {
         "@types/node": "^26.6.6",
-        "typescript": "^7.0.2"
+        "@vitest/coverage-v8": "^5.1.2",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
     },
     "prettier": {
         "tabWidth": 4,

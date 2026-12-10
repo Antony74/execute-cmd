@@ -2,11 +2,11 @@
     "name": "execute-cmd",
     "version": "1.0.0",
     "main": "dist/src/index.js",
-    "type": "module",
+    "type": "commonjs",
     "scripts": {
-        "coverage": "vitest --coverage",
-        "start": "tsc",
-        "test": "vitest"
+        "build": "rimraf dist && tsc",
+        "coverage": "vitest --dir test --coverage",
+        "test": "vitest --dir test"
     },
     "keywords": [],
     "author": "Antony74",
@@ -15,6 +15,7 @@
     "devDependencies": {
         "@types/node": "^26.6.6",
         "@vitest/coverage-v8": "^5.1.2",
+        "rimraf": "^6.1.4",
         "typescript": "^7.0.2",
         "vitest": "^5.1.2"
     },

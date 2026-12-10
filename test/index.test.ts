@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { executeCmd } from '../src/index.js';
+import { executeCmd } from '../src/index';
 
 describe(`executeCmd`, () => {
     it(`can execute nodejs`, async () => {

@@ -1,6 +1,7 @@
 {
     "name": "execute-cmd",
     "version": "1.0.0",
+    "main": "dist/src/index.js",
     "type": "module",
     "scripts": {
         "coverage": "vitest --coverage",

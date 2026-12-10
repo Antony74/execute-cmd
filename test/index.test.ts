@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { executeCmd } from '../src/index';
 
@@ -6,10 +6,15 @@ describe(`executeCmd`, () => {
     it(`can execute nodejs`, async () => {
         // This is the only integration test.
         // Everything else should be a unit test and mock child_process.exec
-        const result = await executeCmd('node --version', {
-            log: 'log',
-            warn: 'log',
+        const cmd = `node --version`;
+        const log = vi.fn();
+
+        const result = await executeCmd(cmd, {
+            log,
+            warn: 'ignore',
             error: 'throw',
         });
+
+        expect(log).toHaveBeenCalledExactlyOnceWith(cmd);
     });
 });

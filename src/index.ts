@@ -1,19 +1,54 @@
-import { exec } from 'child_process';
+import {
+    exec,
+    type ExecException,
+    type ExecOptionsWithStringEncoding,
+} from 'child_process';
 
-console.log('Hello, world!');
+import {
+    type Handlers,
+    type CompleteHandlers,
+    mapHandlers,
+} from './handlers.js';
 
-export const execCmd = (command: string): Promise<string> => {
-    console.log(command);
+export type ExecuteCmdOptions = Handlers & ExecOptionsWithStringEncoding;
 
-    return new Promise((resolve, reject) => {
-        exec(command, { env: process.env }, (error, stdout, stderr) => {
-            if (error) {
-                reject(error);
-            } else if (stderr) {
-                reject(new Error(stderr));
-            } else {
-                resolve(stdout);
-            }
-        });
+export type ExecuteCmdOptionsWithCompleteHandlers = CompleteHandlers &
+    ExecOptionsWithStringEncoding;
+
+export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
+    log: console.log,
+    warn: (msg) => {
+        throw new Error(msg);
+    },
+    error: console.error,
+};
+
+export const executeCmd = (
+    command: string,
+    options: ExecuteCmdOptions = defaultExecuteCmdOptions,
+): Promise<string> => {
+    const { log, warn, error } = mapHandlers(
+        options,
+        defaultExecuteCmdOptions,
+        console,
+    );
+
+    log(command);
+
+    return new Promise((resolve) => {
+        exec(
+            command,
+            options,
+            (exception: ExecException | null, stdout, stderr) => {
+                if (exception) {
+                    error(exception.message);
+                } else {
+                    if (stderr) {
+                        warn(stderr);
+                    }
+                    resolve(stdout);
+                }
+            },
+        );
     });
 };

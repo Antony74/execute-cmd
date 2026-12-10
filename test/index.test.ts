@@ -16,5 +16,6 @@ describe(`executeCmd`, () => {
         });
 
         expect(log).toHaveBeenCalledExactlyOnceWith(cmd);
+        expect(result.trim()).toEqual(process.version);
     });
 });

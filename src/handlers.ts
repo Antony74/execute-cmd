@@ -1,5 +1,5 @@
 export type CompleteHandler = (msg: string) => void;
-export type Handler = CompleteHandler | 'throw' | 'log' | 'ignore';
+export type Handler = CompleteHandler | 'throw' | 'console' | 'ignore';
 
 export type Handlers = { log?: Handler; warn?: Handler; error?: Handler };
 
@@ -21,7 +21,7 @@ export const mapHandler = (
             return (msg) => {
                 throw new Error(msg);
             };
-        case 'log':
+        case 'console':
             return consoleHandler;
         case 'ignore':
             return () => {};

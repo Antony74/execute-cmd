@@ -35,18 +35,22 @@ export const executeCmd = (
 
     log(command);
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
         exec(
             command,
             options,
             (exception: ExecException | null, stdout, stderr) => {
-                if (exception) {
-                    error(exception.message);
-                } else {
-                    if (stderr) {
-                        warn(stderr);
+                try {
+                    if (exception) {
+                        error(exception.message);
+                    } else {
+                        if (stderr) {
+                            warn(stderr);
+                        }
+                        resolve(stdout);
                     }
-                    resolve(stdout);
+                } catch (e) {
+                    reject(e);
                 }
             },
         );

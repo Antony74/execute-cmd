@@ -1,21 +1,28 @@
-import { describe, expect, it, vi } from 'vitest';
+import { exec } from 'child_process';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { executeCmd } from '../src/index';
+import { createExecMock } from './mocks';
+
+// mock child_process.exec
+vi.mock('child_process', async () => {
+    return { exec: vi.fn() };
+});
 
 describe(`executeCmd`, () => {
-    it(`can execute nodejs`, async () => {
-        // This is the only integration test.
-        // Everything else should be a unit test and mock child_process.exec
-        const cmd = `node --version`;
-        const log = vi.fn();
+    afterEach(() => {
+        vi.mocked(exec).mockClear();
+    });
 
-        const result = await executeCmd(cmd, {
-            log,
-            warn: 'ignore',
-            error: 'throw',
-        });
+    it(`throws stderror by default`, async () => {
+        vi.mocked(exec).mockImplementationOnce(
+            createExecMock(null, '', 'something went wrong'),
+        );
 
-        expect(log).toHaveBeenCalledExactlyOnceWith(cmd);
-        expect(result.trim()).toEqual(process.version);
+        await expect(
+            executeCmd(`anything`, { log: 'ignore' }),
+        ).rejects.toThrow('something went wrong');
+
+        expect(exec).toHaveBeenCalledOnce();
     });
 });

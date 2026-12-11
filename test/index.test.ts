@@ -11,7 +11,7 @@ vi.mock('child_process', async () => {
 
 describe(`executeCmd`, () => {
     afterEach(() => {
-        vi.mocked(exec).mockClear();
+        vi.restoreAllMocks();
     });
 
     it(`throws errors by default`, async () => {
@@ -40,6 +40,29 @@ describe(`executeCmd`, () => {
         await expect(
             executeCmd('HelloWorld', { log: 'ignore' }),
         ).rejects.toThrow(stdErrorMsg);
+
+        expect(exec).toHaveBeenCalledOnce();
+    });
+
+    it(`can be told to throw`, async () => {
+        await expect(() => executeCmd('HelloWorld', { log: 'throw' })).toThrow(
+            'HelloWorld',
+        );
+    });
+
+    it(`can be told to write to the console`, async () => {
+        const stdErrorMsg = 'some error text for information';
+        const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+        createExecMock(exec, null, 'ok', stdErrorMsg);
+
+        const result = await executeCmd('HelloWorld', {
+            log: 'ignore',
+            warn: 'console',
+        });
+
+        expect(warnSpy).toHaveBeenCalledWith(stdErrorMsg);
+        expect(result).toEqual('ok');
 
         expect(exec).toHaveBeenCalledOnce();
     });

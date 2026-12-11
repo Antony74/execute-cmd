@@ -14,6 +14,17 @@ describe(`executeCmd`, () => {
         vi.restoreAllMocks();
     });
 
+    it(`return stdout`, async () => {
+        const stdOutMsg = `Hello, world!`;
+
+        createExecMock(exec, null, stdOutMsg, '');
+
+        const result = await executeCmd('HelloWorld', { log: 'ignore' });
+
+        expect(result).toEqual(stdOutMsg);
+        expect(exec).toHaveBeenCalledOnce();
+    });
+
     it(`throws errors by default`, async () => {
         const errorMsg = 'something went wrong';
 
@@ -63,6 +74,18 @@ describe(`executeCmd`, () => {
 
         expect(warnSpy).toHaveBeenCalledWith(stdErrorMsg);
         expect(result).toEqual('ok');
+
+        expect(exec).toHaveBeenCalledOnce();
+    });
+
+    it(`can be called with a custom handler`, async () => {
+        createExecMock(exec, null, 'ok', '');
+
+        const log = vi.fn();
+
+        const result = await executeCmd('HelloWorld', { log });
+
+        expect(log).toHaveBeenCalledWith('HelloWorld');
 
         expect(exec).toHaveBeenCalledOnce();
     });

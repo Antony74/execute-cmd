@@ -2,6 +2,8 @@
  * A function that receives a message produced while running a command.
  *
  * @param msg - The message text (the command line, stderr output, or an error message).
+ *
+ * @public
  */
 export type CompleteHandler = (msg: string) => void;
 
@@ -9,14 +11,20 @@ export type CompleteHandler = (msg: string) => void;
  * Describes how a message should be handled. Either a custom
  * {@link CompleteHandler} function, or one of the following shorthands:
  *
- * - `'throw'` - throw an `Error` with the message.
- * - `'console'` - write the message to the matching `console` method.
- * - `'ignore'` - discard the message.
+ * `'throw'`: throw an `Error` with the message.
+ *
+ * `'console'`: write the message to the matching `console` method.
+ *
+ * `'ignore'`: discard the message.
+ *
+ * @public
  */
 export type Handler = CompleteHandler | 'throw' | 'console' | 'ignore';
 
 /**
  * A partial set of handlers. Any handler left undefined falls back to its default.
+ *
+ * @public
  */
 export type Handlers = {
     /** Handles informational messages, such as the command being run. */
@@ -29,6 +37,8 @@ export type Handlers = {
 
 /**
  * A full set of handlers, each resolved to a {@link CompleteHandler} function.
+ *
+ * @public
  */
 export type CompleteHandlers = {
     /** Handles informational messages, such as the command being run. */

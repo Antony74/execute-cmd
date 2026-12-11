@@ -10,15 +10,26 @@ import {
     mapHandlers,
 } from './handlers.js';
 
+export type {
+    CompleteHandler,
+    CompleteHandlers,
+    Handler,
+    Handlers,
+} from './handlers.js';
+
 /**
  * Options for {@link executeCmd}: optional {@link Handlers} for `log`, `warn`
  * and `error` messages, plus any options accepted by `child_process.exec`.
+ *
+ * @public
  */
 export type ExecuteCmdOptions = Handlers & ExecOptionsWithStringEncoding;
 
 /**
  * Options for {@link executeCmd} with every handler resolved to a
  * function (see {@link CompleteHandlers}).
+ *
+ * @public
  */
 export type ExecuteCmdOptionsWithCompleteHandlers = CompleteHandlers &
     ExecOptionsWithStringEncoding;
@@ -26,9 +37,13 @@ export type ExecuteCmdOptionsWithCompleteHandlers = CompleteHandlers &
 /**
  * The default options for {@link executeCmd}:
  *
- * - `log` - writes the command to `console.log`.
- * - `warn` - throws, so any output on stderr rejects the promise.
- * - `error` - throws, so a failed command rejects the promise.
+ * `log`: writes the command to `console.log`.
+ *
+ * `warn`: throws, so any output on stderr rejects the promise.
+ *
+ * `error`: throws, so a failed command rejects the promise.
+ *
+ * @public
  */
 export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
     log: console.log,
@@ -59,6 +74,8 @@ export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
  * for `child_process.exec`. Handlers not given fall back to
  * {@link defaultExecuteCmdOptions}.
  * @returns A promise of the command's stdout.
+ *
+ * @public
  */
 export const executeCmd = (
     command: string,

@@ -46,7 +46,8 @@ export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
  * The command is first passed to the `log` handler. If the command fails, its
  * error message is passed to the `error` handler; otherwise, any stderr output
  * is passed to the `warn` handler. If a handler throws, the returned promise
- * rejects with that error.
+ * rejects with that error; otherwise it resolves with stdout, even if the
+ * command failed.
  *
  * @example
  * ```ts
@@ -79,12 +80,13 @@ export const executeCmd = (
                 try {
                     if (exception) {
                         error(exception.message);
-                    } else {
-                        if (stderr) {
-                            warn(stderr);
-                        }
-                        resolve(stdout);
                     }
+                    
+                    if (stderr) {
+                        warn(stderr);
+                    }
+                    
+                    resolve(stdout);
                 } catch (e) {
                     reject(e);
                 }

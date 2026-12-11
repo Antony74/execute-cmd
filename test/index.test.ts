@@ -43,6 +43,27 @@ describe(`executeCmd`, () => {
         expect(exec).toHaveBeenCalledOnce();
     });
 
+    it(`resolves with stdout when the error handler does not throw`, async () => {
+        const exception = {
+            cmd: 'HelloWorld',
+            name: 'HelloWorld',
+            message: 'something went wrong',
+        } satisfies ExecException;
+
+        createExecMock(exec, exception, 'partial output', '');
+
+        const error = vi.fn();
+
+        const result = await executeCmd('HelloWorld', {
+            log: 'ignore',
+            error,
+        });
+
+        expect(error).toHaveBeenCalledWith('something went wrong');
+        expect(result).toEqual('partial output');
+        expect(exec).toHaveBeenCalledOnce();
+    });
+
     it(`throws stderror by default`, async () => {
         const stdErrorMsg = 'something went wrong';
 

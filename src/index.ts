@@ -10,11 +10,26 @@ import {
     mapHandlers,
 } from './handlers.js';
 
+/**
+ * Options for {@link executeCmd}: optional {@link Handlers} for `log`, `warn`
+ * and `error` messages, plus any options accepted by `child_process.exec`.
+ */
 export type ExecuteCmdOptions = Handlers & ExecOptionsWithStringEncoding;
 
+/**
+ * Options for {@link executeCmd} with every handler resolved to a
+ * function (see {@link CompleteHandlers}).
+ */
 export type ExecuteCmdOptionsWithCompleteHandlers = CompleteHandlers &
     ExecOptionsWithStringEncoding;
 
+/**
+ * The default options for {@link executeCmd}:
+ *
+ * - `log` - writes the command to `console.log`.
+ * - `warn` - throws, so any output on stderr rejects the promise.
+ * - `error` - throws, so a failed command rejects the promise.
+ */
 export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
     log: console.log,
     warn: (msg) => {
@@ -25,6 +40,25 @@ export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
     },
 };
 
+/**
+ * Runs a shell command with `child_process.exec` and resolves with its stdout.
+ *
+ * The command is first passed to the `log` handler. If the command fails, its
+ * error message is passed to the `error` handler; otherwise, any stderr output
+ * is passed to the `warn` handler. If a handler throws, the returned promise
+ * rejects with that error.
+ *
+ * @example
+ * ```ts
+ * const stdout = await executeCmd('git status', { warn: 'console' });
+ * ```
+ *
+ * @param command - The command to run.
+ * @param options - Handlers for `log`, `warn` and `error` messages, and options
+ * for `child_process.exec`. Handlers not given fall back to
+ * {@link defaultExecuteCmdOptions}.
+ * @returns A promise of the command's stdout.
+ */
 export const executeCmd = (
     command: string,
     options: ExecuteCmdOptions = defaultExecuteCmdOptions,

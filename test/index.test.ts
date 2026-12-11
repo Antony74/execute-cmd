@@ -17,17 +17,13 @@ describe(`executeCmd`, () => {
     it(`throws errors by default`, async () => {
         const errorMsg = 'something went wrong';
 
-        vi.mocked(exec).mockImplementationOnce(
-            createExecMock(
-                {
-                    cmd: 'HelloWorld',
-                    name: 'HelloWorld',
-                    message: errorMsg,
-                } satisfies ExecException,
-                '',
-                '',
-            ),
-        );
+        const exception = {
+            cmd: 'HelloWorld',
+            name: 'HelloWorld',
+            message: errorMsg,
+        } satisfies ExecException;
+
+        createExecMock(exec, exception, '', '');
 
         await expect(
             executeCmd('HelloWorld', { log: 'ignore' }),
@@ -39,9 +35,7 @@ describe(`executeCmd`, () => {
     it(`throws stderror by default`, async () => {
         const stdErrorMsg = 'something went wrong';
 
-        vi.mocked(exec).mockImplementationOnce(
-            createExecMock(null, '', stdErrorMsg),
-        );
+        createExecMock(exec, null, '', stdErrorMsg);
 
         await expect(
             executeCmd('HelloWorld', { log: 'ignore' }),

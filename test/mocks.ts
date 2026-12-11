@@ -1,4 +1,5 @@
 import type { ChildProcess, ExecException, exec } from 'child_process';
+import { vi } from 'vitest';
 
 type ExecCallback = (
     error: ExecException | null,
@@ -7,10 +8,11 @@ type ExecCallback = (
 ) => void;
 
 export const createExecMock = (
+    execFnToBeMocked: typeof exec,
     error: ExecException | null,
     stdout: string,
     stderr: string,
-): typeof exec => {
+) => {
     const mock = (
         _command: string,
         _optionsOrCallback?: unknown,
@@ -26,7 +28,5 @@ export const createExecMock = (
         return {} as ChildProcess;
     };
 
-    return mock as typeof exec;
+    vi.mocked(execFnToBeMocked).mockImplementation(mock);
 };
-
-

@@ -20,7 +20,9 @@ export const defaultExecuteCmdOptions: ExecuteCmdOptionsWithCompleteHandlers = {
     warn: (msg) => {
         throw new Error(msg);
     },
-    error: console.error,
+    error: (msg) => {
+        throw new Error(msg);
+    },
 };
 
 export const executeCmd = (

@@ -1,4 +1,4 @@
-import { exec } from 'child_process';
+import { exec, ExecException } from 'child_process';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { executeCmd } from '../src/index';
@@ -14,14 +14,38 @@ describe(`executeCmd`, () => {
         vi.mocked(exec).mockClear();
     });
 
-    it(`throws stderror by default`, async () => {
+    it(`throws errors by default`, async () => {
+        const errorMsg = 'something went wrong';
+
         vi.mocked(exec).mockImplementationOnce(
-            createExecMock(null, '', 'something went wrong'),
+            createExecMock(
+                {
+                    cmd: 'HelloWorld',
+                    name: 'HelloWorld',
+                    message: errorMsg,
+                } satisfies ExecException,
+                '',
+                '',
+            ),
         );
 
         await expect(
-            executeCmd(`anything`, { log: 'ignore' }),
-        ).rejects.toThrow('something went wrong');
+            executeCmd('HelloWorld', { log: 'ignore' }),
+        ).rejects.toThrow(errorMsg);
+
+        expect(exec).toHaveBeenCalledOnce();
+    });
+
+    it(`throws stderror by default`, async () => {
+        const stdErrorMsg = 'something went wrong';
+
+        vi.mocked(exec).mockImplementationOnce(
+            createExecMock(null, '', stdErrorMsg),
+        );
+
+        await expect(
+            executeCmd('HelloWorld', { log: 'ignore' }),
+        ).rejects.toThrow(stdErrorMsg);
 
         expect(exec).toHaveBeenCalledOnce();
     });

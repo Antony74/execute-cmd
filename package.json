@@ -7,12 +7,26 @@
         "build": "rimraf dist && tsc",
         "coverage": "vitest --coverage --exclude test/integration.test.ts",
         "test": "vitest",
-        "docs": "npm run build && api-extractor run --local && api-documenter markdown --input-folder temp --output-folder docs"
+        "docs": "npm run build && api-extractor run --local && api-documenter markdown --input-folder temp --output-folder docs && node scripts/postprocess-docs.mjs"
     },
-    "keywords": [],
+    "keywords": [
+        "exec",
+        "child_process",
+        "shell",
+        "command",
+        "cli",
+        "promise",
+        "async",
+        "stdout",
+        "stderr"
+    ],
     "author": "Antony74",
     "license": "MIT",
-    "description": "",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Antony74/execute-cmd.git"
+    },
+    "description": "Wrapper for executing shell commands from Node.js, with promisfication and control over how the outcome is reported.",
     "devDependencies": {
         "@microsoft/api-documenter": "^7.30.22",
         "@microsoft/api-extractor": "^7.61.0",

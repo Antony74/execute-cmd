@@ -1,3 +1,35 @@
+/**
+ * Wrapper for executing shell commands from Node.js, with promisfication and
+ * control over how the outcome is reported.
+ * 
+ * @remarks
+ * ```sh
+ * npm install execute-cmd
+ * ```
+ *
+ * By default the command is logged to the console, and the promise rejects if
+ * the command fails or writes anything to stderr. Each of these can be changed
+ * with the `log`, `warn` and `error` options: pass `'throw'`, `'console'`,
+ * `'ignore'` or your own function.
+ *
+ * ```ts
+ * import { executeCmd } from 'execute-cmd';
+ *
+ * // Logs "git status", resolves with its output
+ * const status = await executeCmd('git status');
+ *
+ * // Doesn't log the command, and reports stderr output instead of rejecting
+ * const output = await executeCmd('npm outdated', {
+ *     log: 'ignore',
+ *     warn: 'console',
+ * });
+ * ```
+ *
+ * Any other options are passed to `child_process.exec`, for example `cwd`.
+ *
+ * @packageDocumentation
+ */
+
 import {
     exec,
     type ExecException,

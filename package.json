@@ -7,7 +7,7 @@
         "build": "rimraf dist && tsc",
         "coverage": "vitest --coverage --exclude test/integration.test.ts",
         "test": "vitest",
-        "docs": "npm run build && node scripts/generate-docs.mts"
+        "docs": "npm run build && tsx scripts/generate-docs.ts"
     },
     "keywords": [
         "exec",
@@ -33,6 +33,7 @@
         "@types/node": "^26.6.6",
         "@vitest/coverage-v8": "^5.1.2",
         "rimraf": "^6.1.4",
+        "tsx": "^4.23.15",
         "typescript": "^7.0.2",
         "vitest": "^5.1.2"
     },

@@ -1,14 +1,25 @@
-// Turns API Documenter's output into a README plus per-export pages:
-// removes docs/index.md and its breadcrumb links, and moves the package page
-// to README.md in the project root.
+// Generates the API documentation from the build output in dist:
+// API Extractor writes a model of the API to temp, API Documenter turns it
+// into markdown in docs, and then docs/index.md is removed and the package
+// page is moved to README.md in the project root.
 import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
+import { executeCmd } from '../dist/src/index.js';
 
 const docsFolder = 'docs';
 const packagePage = 'execute-cmd.md';
 const readme = 'README.md';
 
 const homeCrumb = '[Home](./index.md) &gt; ';
+
+const extractorOutput = await executeCmd('npx api-extractor run --local');
+console.log(extractorOutput);
+
+const documenterOutput =  await executeCmd(
+    `npx api-documenter markdown --input-folder temp --output-folder ${docsFolder}`,
+);
+console.log(documenterOutput);
 
 await rm(join(docsFolder, 'index.md'));
 

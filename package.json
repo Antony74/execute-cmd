@@ -7,7 +7,7 @@
         "build": "rimraf dist && tsc",
         "coverage": "vitest --coverage --exclude test/integration.test.ts",
         "test": "vitest",
-        "docs": "npm run build && api-extractor run --local && api-documenter markdown --input-folder temp --output-folder docs && node scripts/postprocess-docs.mts"
+        "docs": "npm run build && node scripts/generate-docs.mts"
     },
     "keywords": [
         "exec",

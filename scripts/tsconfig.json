@@ -1,0 +1,9 @@
+{
+    // Type-checks the scripts only. They import the build output in dist,
+    // so they are checked separately from the main build, after it.
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true
+    },
+    "include": ["."]
+}
